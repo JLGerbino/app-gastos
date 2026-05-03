@@ -111,7 +111,7 @@
   "noPudieronEliminarGastos": "Error, no se pudieron borrar los gastos",
   "paticipanGasto": "Participan del gasto:",
   "sinGastos": "Sin gastos",
-  "noGastosRegistrados": "n’a aucune dépense enregistrée",
+  "noGastosRegistrados": "no tiene gastos registrados",
   "participanTodos": "Participan: Todos",
   "participan": "Participan: ",
   "gastosDe": "Gastos de",
@@ -149,5 +149,11 @@
   "tuNombre": "Tu nombre",
   "ingresarNombreAdmin": "Tenés que ingresar el nombre del nuevo administrador",
   "cambiandoAdmin": "Cambiando de administrador...",
-  "ahoraSosAdmin": "Ahora sos el administrador del grupo"
+  "ahoraSosAdmin": "Ahora sos el administrador del grupo",
+  "faltaNombreGrupo": "Falta el nombre del grupo",
+  "codigoDebeTener6": "El código debe tener 6 dígitos",
+  "yaExisteGrupo": "Ya existe un grupo con ese nombre o código",
+  "elegiOtro": "Elegí otro nombre o código",
+  "PINDebeTener4": "El PIN debe tener 4 números",
+  "noExisteGrupo": "No existe un grupo con esos datos"
 }

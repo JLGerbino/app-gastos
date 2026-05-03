@@ -149,6 +149,11 @@
   "tuNombre": "Your name",
   "ingresarNombreAdmin": "You must enter the new administrator's name",
   "cambiandoAdmin": "Changing administrator...",
-  "ahoraSosAdmin": "You're now the admin"
-  
+  "ahoraSosAdmin": "You're now the admin",
+  "faltaNombreGrupo": "Group name is required",
+  "codigoDebeTener6": "The code must have 6 digits",
+  "yaExisteGrupo": "A group with that name or code already exists",
+  "elegiOtro": "Choose another name or code",
+  "PINDebeTener4": "The PIN must be 4 digits",
+  "noExisteGrupo": "No group exists with those details"
 }

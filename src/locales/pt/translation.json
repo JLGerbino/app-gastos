@@ -149,5 +149,11 @@
   "tuNombre": "Seu nome",
   "ingresarNombreAdmin": "Você deve digitar o nome do novo administrador",
   "cambiandoAdmin": "Alterando administrador...",
-  "ahoraSosAdmin": "Agora você é o administrador do grupo"
+  "ahoraSosAdmin": "Agora você é o administrador do grupo",
+  "faltaNombreGrupo": "O nome do grupo é obrigatório",
+  "codigoDebeTener6": "O código deve ter 6 dígitos",
+  "yaExisteGrupo": "Já existe um grupo com esse nome ou código",
+  "elegiOtro": "Escolha outro nome ou código",
+  "PINDebeTener4": "O PIN deve ter 4 dígitos",
+  "noExisteGrupo": "Nenhum grupo encontrado com esses dados"
 }

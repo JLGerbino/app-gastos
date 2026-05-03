@@ -47,12 +47,12 @@ export default function CreateGroup({ onGroupCreated, user }) {
     if (!name.trim()) {
       Swal.fire({
         icon: "warning",
-        title: "Falta el nombre del grupo",
+        title: t("faltaNombreGrupo"),
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
         confirmButtonColor: "#35b67e",
-        confirmButtonText: "Cerrar",
+        confirmButtonText: t("cerrar"),
       });
       return;
     }
@@ -60,12 +60,12 @@ export default function CreateGroup({ onGroupCreated, user }) {
     if (!/^\d{6}$/.test(code)) {
       Swal.fire({
         icon: "warning",
-        title: "El código debe tener 6 dígitos",
+        title: t("codigoDebeTener6"),
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
         confirmButtonColor: "#35b67e",
-        confirmButtonText: "Cerrar",
+        confirmButtonText: t("cerrar"),
       });
       return;
     }
@@ -80,14 +80,14 @@ export default function CreateGroup({ onGroupCreated, user }) {
       closeCreateModal();
       document.activeElement?.blur();
       Swal.fire({
-        title: "Ya existe un grupo con ese nombre o código",
-        text: "Elegí otro nombre o código",
+        title: t("yaExisteGrupo"),
+        text: t("elegiOtro"),
         icon: "error",
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
         confirmButtonColor: "#35b67e",
-        confirmButtonText: "Cerrar",
+        confirmButtonText: t("cerrar"),
         className: "swal-container",
       });
 
@@ -96,12 +96,12 @@ export default function CreateGroup({ onGroupCreated, user }) {
     if (isAdmin && !adminName.trim()) {
       Swal.fire({
         icon: "warning",
-        title: "Ingresá el nombre del administrador",
+        title: t("ingresaNombreAdmin"),
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
         confirmButtonColor: "#35b67e",
-        confirmButtonText: "Cerrar",
+        confirmButtonText: t("cerrar"),
       });
       return;
     }
@@ -114,12 +114,12 @@ export default function CreateGroup({ onGroupCreated, user }) {
       if (!/^\d{4}$/.test(adminPin)) {
         Swal.fire({
           icon: "warning",
-          title: "El PIN debe tener 4 números",
+          title: t("PINDebeTener4"),
           background: "#dee0e0",
           color: "#283655",
           iconColor: "#269181",
           confirmButtonColor: "#35b67e",
-          confirmButtonText: "Cerrar",
+          confirmButtonText: t("cerrar"),
         });
 
         return;
@@ -154,12 +154,12 @@ export default function CreateGroup({ onGroupCreated, user }) {
     if (!joinName.trim()) {
       Swal.fire({
         icon: "warning",
-        title: "Falta el nombre del grupo",
+        title: t("faltaNombreGrupo"),
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
         confirmButtonColor: "#35b67e",
-        confirmButtonText: "Cerrar",
+        confirmButtonText: t("cerrar"),
       });
       return;
     }
@@ -167,12 +167,12 @@ export default function CreateGroup({ onGroupCreated, user }) {
     if (!/^\d{6}$/.test(joinCode)) {
       Swal.fire({
         icon: "warning",
-        title: "El código debe tener 6 dígitos",
+        title: t("codigoDebeTener6"),
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
         confirmButtonColor: "#35b67e",
-        confirmButtonText: "Cerrar",
+        confirmButtonText: t("cerrar"),
       });
       return;
     }
@@ -187,12 +187,12 @@ export default function CreateGroup({ onGroupCreated, user }) {
 
     if (!snap.exists()) {
       Swal.fire({
-        title: "No existe un grupo con esos datos",
+        title: t("noExisteGrupo"),
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
         confirmButtonColor: "#35b67e",
-        confirmButtonText: "Cerrar",
+        confirmButtonText: t("cerrar"),
       });
 
       return;
