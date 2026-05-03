@@ -147,7 +147,7 @@ useEffect(() => {
     if (!confirm1.isConfirmed) return;
 
     const confirm2 = await Swal.fire({
-      title: t("completamenteSeguror"),
+      title: t("completamenteSeguro"),
       text: t("accionIrreversible"),
       icon: "error",
       showCancelButton: true,
