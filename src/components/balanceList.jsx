@@ -343,11 +343,11 @@ export default function BalanceList({
     <div className="card" id="section-balance">
       <h2 className="titulo">{t("balance")}</h2>      
 
-<div style={{ marginBottom: "10px" }}>
+{/* <div style={{ marginBottom: "10px" }}>
   <button onClick={() => changeLang("es")}>ES</button>
   <button onClick={() => changeLang("en")}>EN</button>
   <button onClick={() => changeLang("pt")}>PT</button>
-  <button onClick={() => changeLang("fr")}>FR</button></div>
+  <button onClick={() => changeLang("fr")}>FR</button></div> */}
 
 
       <strong className="people-name expense-payer" onClick={() => showTotalExpenses()}>{t("totalGastado")}: {t("$")}{totalGasto.toFixed(2)}</strong>
