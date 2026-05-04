@@ -133,7 +133,7 @@ useEffect(() => {
   const handleDeleteGroup = async () => {
     const confirm1 = await Swal.fire({
       title: t("eliminarGrupo"),
-      text: t("accionEliminaragrupo"),
+      text: t("accionEliminaraGrupo"),
       icon: "warning",
       iconColor: "#269181",
       showCancelButton: true,

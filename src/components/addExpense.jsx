@@ -295,7 +295,7 @@ function Test() {
       .join("<br>");
 
     Swal.fire({
-      title: t("paticipanGasto"),
+      title: t("participanGasto"),
       html: list,
       icon: "info",
       background: "#dee0e0",
