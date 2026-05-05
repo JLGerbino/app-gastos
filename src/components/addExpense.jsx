@@ -279,7 +279,7 @@ function Test() {
     const isAll = !expense.participants;
     if (isAll) {
       Swal.fire({
-        title: t("paticipanGasto"),
+        title: t("participanGasto"),
         text: t("todos"),
         icon: "info",
         background: "#dee0e0",
