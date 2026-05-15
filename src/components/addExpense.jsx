@@ -359,7 +359,7 @@ function Test() {
       .join("");
 
     Swal.fire({
-      title: `${t("sinDescripcion")} ${personName}`,
+      title: `${t("gastosDe")} ${personName}`,
       html: `
       <ul style="text-align:left">
         ${listHtml}
