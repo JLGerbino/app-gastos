@@ -62,9 +62,10 @@ h2{
   color: #283655;
 }
 .balance{
-  font-size: 21px;
+  font-size: 19px;
   background-color:#ADC1c0;
   border-radius: 6px;
+  padding: 3px;
 }
 li,p{
   font-size: 16px;
@@ -101,7 +102,7 @@ li,p{
   height: 40px;
   font-size: 18px;
   border-radius: 20px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
   color: white;
 }
 .people-list {  
@@ -185,6 +186,8 @@ border-left: 6px solid #269181;
 .titulo{
   background-color: #283655;
   color: #ADC1c0;
+  font-size: 22px;
+  padding: 5px;
   /* color: #35b67e; */
   border-radius: 6px;
 }
@@ -316,8 +319,11 @@ border-left: 6px solid #269181;
 .btn-danger{
   background: #b61028;
   margin-top: 12px;
+  border-radius: 20px;
   color: white;
+  padding: 7px;
   width: 190px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
 }
 .btn-danger:disabled{
   background-color: grey;
@@ -464,14 +470,16 @@ border-left: 6px solid #269181;
 
 .titulo-modal {
   color: #283655;
+  font-size: 22px;
   margin: 0;
 }
 
 .expense-modal-close {
   background: transparent;
+  border-radius: 20px;
   border: none;
   color: #283655;
-  font-size: 25px;
+  font-size: 20px;
   cursor: pointer;
   padding: 5px 10px;
 }
