@@ -15,6 +15,7 @@ export default function AddPerson({
   const [count, setCount] = useState(1);
   const [alias, setAlias] = useState("");
   const { t } = useTranslation();
+  const [showPersonForm, setShowPersonForm] = useState(false);
 
 
   const totalPersonas = people.reduce((acc, p) => acc + p.count, 0);
@@ -86,6 +87,7 @@ const changeLang = (lang) => {
     setName("");
     setCount(1);
     setAlias("");
+    setShowPersonForm(false);
   };
 
   //Borrar persona
@@ -295,69 +297,198 @@ const changeLang = (lang) => {
   };
 
 
-  return (
-    <div className="card" id="section-people">
-      <h2 className="titulo">{t("agregarParticipante")}</h2>
-      <div>
-        <h3>{t("nombre")}</h3>
-        <input
-          type="text"
-          placeholder={t("nombre")}
-          value={name}
-          onChange={e => setName(e.target.value)}
-          disabled={!canEdit}
-        />
-      </div>
-      <div>
-        <h3>{t("personasCargo")}</h3>
-        <input
-          type="number"
-          inputMode="numeric"
-          min={1}
-          value={count}
-          onChange={e => setCount(e.target.value)}
-          placeholder={t("cantidadPersonas")}
-          disabled={!canEdit}
-        />
-      </div>
-      <div>
-        <h3>{t("alias")}</h3>
-        <input
-          type="text"
-          placeholder={t("opcional")}
-          value={alias}
-          onChange={e => setAlias(e.target.value)}
-          disabled={!canEdit}
-        />
-      </div>
-      <div>
-        {canEdit && (
-          <button className="boton" onClick={addPerson}>{t("agregar")}</button>)}
-      </div>
-      <h3>{t("participantes")}</h3>
+return (
+  <div className="card" id="section-people">
 
-      <ul>
-        {people.map(p => (
+    <h2 className="titulo">{t("participantes")}</h2>
 
-          <li key={p.id} className="people-item"><span> {canEdit && (<button onClick={() => handleEditPerson(p)}> <i className="fa-solid fa-pencil edit-icon"
+    {/* Botón para abrir el formulario */}
+    {canEdit && (
+      <button
+        className="boton"
+        onClick={() => setShowPersonForm(true)}
+      >
+        <i className="fa-solid fa-plus"></i> {t("participantes")}
+      </button>
+    )}
 
-          ></i></button>)}</span><span
+    {/* MODAL AGREGAR PARTICIPANTE */}
+    {showPersonForm && (
+      <div className="expense-modal-overlay"
+      onClick={() => setShowPersonForm(false)}
+      >
+        <div className="expense-modal"
+        onClick={(e) => e.stopPropagation()}
+        >
+
+          <div className="expense-modal-header">
+            <h2 className="titulo-modal">
+              {t("agregarParticipante")}
+            </h2>
+
+            <button
+              type="button"
+              className="expense-modal-close"
+              onClick={() => setShowPersonForm(false)}
+            >
+              <i className="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div>
+            <h3>{t("nombre")}</h3>
+            <input
+              type="text"
+              placeholder={t("nombre")}
+              value={name}
+              onChange={e => setName(e.target.value)}
+              disabled={!canEdit}
+            />
+          </div>
+
+          <div>
+            <h3>{t("personasCargo")}</h3>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              value={count}
+              onChange={e => setCount(e.target.value)}
+              placeholder={t("cantidadPersonas")}
+              disabled={!canEdit}
+            />
+          </div>
+
+          <div>
+            <h3>{t("alias")}</h3>
+            <input
+              type="text"
+              placeholder={t("opcional")}
+              value={alias}
+              onChange={e => setAlias(e.target.value)}
+              disabled={!canEdit}
+            />
+          </div>
+
+          <div className="expense-modal-actions">
+            <button
+              className="boton"
+              onClick={addPerson}
+              disabled={!canEdit}
+            >
+              {t("agregar")}
+            </button>
+          </div>
+
+        </div>
+      </div>
+    )}
+
+    {/* LISTADO DE PARTICIPANTES */}
+    {/* <h3>{t("participantes")}</h3> */}
+
+    <ul>
+      {people.map(p => (
+        <li key={p.id} className="people-item">
+
+          <span>
+            {canEdit && (
+              <button onClick={() => handleEditPerson(p)}>
+                <i className="fa-solid fa-pencil edit-icon"></i>
+              </button>
+            )}
+          </span>
+
+          <span
             className="expense-payer people-name"
             onClick={() => showPersonAlias(p)}
           >
-              {p.name} (x{p.count})
-            </span>
+            {p.name} (x{p.count})
+          </span>
 
-
-            {canEdit && (<button className="delete-btn" onClick={() => handleDeletePerson(p)}>
+          {canEdit && (
+            <button
+              className="delete-btn"
+              onClick={() => handleDeletePerson(p)}
+            >
               <i className="fa-solid fa-trash"></i>
-            </button>)}
-          </li>
-        ))}
-      </ul>
-      <p>{t("totalPersonas")}:{totalPersonas}</p>
-    </div>
-  );
+            </button>
+          )}
+
+        </li>
+      ))}
+    </ul>
+
+    <p>{t("totalPersonas")}: {totalPersonas}</p>
+
+  </div>
+);
+
+
+
+  // return (
+  //   <div className="card" id="section-people">
+  //     <h2 className="titulo">{t("agregarParticipante")}</h2>
+  //     <div>
+  //       <h3>{t("nombre")}</h3>
+  //       <input
+  //         type="text"
+  //         placeholder={t("nombre")}
+  //         value={name}
+  //         onChange={e => setName(e.target.value)}
+  //         disabled={!canEdit}
+  //       />
+  //     </div>
+  //     <div>
+  //       <h3>{t("personasCargo")}</h3>
+  //       <input
+  //         type="number"
+  //         inputMode="numeric"
+  //         min={1}
+  //         value={count}
+  //         onChange={e => setCount(e.target.value)}
+  //         placeholder={t("cantidadPersonas")}
+  //         disabled={!canEdit}
+  //       />
+  //     </div>
+  //     <div>
+  //       <h3>{t("alias")}</h3>
+  //       <input
+  //         type="text"
+  //         placeholder={t("opcional")}
+  //         value={alias}
+  //         onChange={e => setAlias(e.target.value)}
+  //         disabled={!canEdit}
+  //       />
+  //     </div>
+  //     <div>
+  //       {canEdit && (
+  //         <button className="boton" onClick={addPerson}>{t("agregar")}</button>)}
+  //     </div>
+  //     <h3>{t("participantes")}</h3>
+
+  //     <ul>
+  //       {people.map(p => (
+
+  //         <li key={p.id} className="people-item"><span> {canEdit && (<button onClick={() => handleEditPerson(p)}> <i className="fa-solid fa-pencil edit-icon"
+
+  //         ></i></button>)}</span><span
+  //           className="expense-payer people-name"
+  //           onClick={() => showPersonAlias(p)}
+  //         >
+  //             {p.name} (x{p.count})
+  //           </span>
+
+
+  //           {canEdit && (<button className="delete-btn" onClick={() => handleDeletePerson(p)}>
+  //             <i className="fa-solid fa-trash"></i>
+  //           </button>)}
+  //         </li>
+  //       ))}
+  //     </ul>
+  //     <p>{t("totalPersonas")}:{totalPersonas}</p>
+  //   </div>
+  // );
 }
 
 

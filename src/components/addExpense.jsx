@@ -19,6 +19,7 @@ export default function AddExpense({
   const [mode, setMode] = useState("all");
   const [participants, setParticipants] = useState([]);
   const { t } = useTranslation();
+  const [showExpenseForm, setShowExpenseForm] = useState(false);
   
 function Test() {
   const { t } = useTranslation();
@@ -142,7 +143,8 @@ function Test() {
     setPayer("");
     setAmount("");
     setDesc("");
-    setMode("all")
+    setMode("all");
+    setShowExpenseForm(false);
   };
 
 
@@ -461,183 +463,410 @@ function Test() {
 
   console.log("AddExpense group:", group);
 
-  return (
-    
-    <div className="card" id="section-expense">
 
-      <h2 className="titulo">{t("agregarGasto")}</h2>
+return (
+  <div className="card" id="section-expense">
 
-      <h3>{t("quienPago")}</h3>
-      <div>
-        
-        <select value={payer} onChange={(e) => setPayer(e.target.value)} disabled={!canEdit}>
-          <option value="">--    {t("seleccionarParticipante")}    --</option>
-          {people.map((p) => (
-            <option key={p.id} value={p.name}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-      </div>
+    <h2 className="titulo">{t("gastos")}</h2>
 
-      <div>
-        <h3>{t("descripcionGasto")}</h3>
-        <input
-          type="text"
-          placeholder={t("ingresarDescripcion")}
-          value={desc}
-          onChange={(e) => setDesc(e.target.value)}
-          disabled={!canEdit}
-        />
-      </div>
+    {/* Botón para abrir el formulario */}
+    {canEdit && (
+      <button
+        className="boton"
+        onClick={() => setShowExpenseForm(true)}
+      >
+        <i className="fa-solid fa-plus"></i> {t("gasto")}
+      </button>
+    )}
 
-      <div>
-        <h3>{t("quienesParticipan")}</h3>
+    {/* MODAL AGREGAR GASTO */}
+    {showExpenseForm && (
+      <div className="expense-modal-overlay"
+      onClick={() => setShowExpenseForm(false)}
+      >
+        <div className="expense-modal"
+        onClick={(e) => e.stopPropagation()}
+        >
 
-        <label>
-          <input
-            className="checkbox"
-            type="radio"
-            name="splitType"
-            value="all"
-            checked={mode === "all"}
-            onChange={(e) => handleSplitTypeChange(e.target.value)}
-            disabled={!canEdit}
-          />
-          {t("todos")}
-        </label>
+          <div className="expense-modal-header">
+            <h2 className="titulo-modal">{t("agregarGasto")}</h2>
 
-        <label>
-          <input
-            className="checkbox"
-            type="radio"
-            name="splitType"
-            value="some"
-            checked={mode === "some"}
-            onChange={(e) => handleSplitTypeChange(e.target.value)}
-            disabled={!canEdit}
-          />
-          {t("algunos")}
-        </label>
-      </div>
-
-      {mode === "some" && (
-        <div>
-          <h4>{t("quienesParticipanGasto")}</h4>
-          <div className="some">
-            <div>
-              {participants.map((p, index) => (
-                <div
-                  key={p.name}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    marginBottom: "6px"
-                  }}
-                >
-
-                  <input
-                    className="checkbox"
-                    type="checkbox"
-                    checked={p.selected}
-                    onChange={(e) => {
-                      const updated = [...participants];
-                      updated[index].selected = e.target.checked;
-                      setParticipants(updated);
-                    }}
-                  />
-
-                  <span style={{ width: "120px" }}>
-                    {p.name}
-                  </span>
-
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    value={p.units}
-                    disabled={!p.selected}
-                    style={{ width: "60px", marginLeft: "10px" }}
-                    onChange={(e) => {
-                      const value = e.target.value;
-
-                      const updated = [...participants];
-
-                      updated[index].units = value === "" ? "" : Number(value);
-
-                      setParticipants(updated);
-                    }}
-                  />
-
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>)}
-
-      <div>
-        <h3>{t("importeGastado")}</h3>
-        <input
-          type="number"
-          inputMode="numeric"
-          placeholder={t("ingresarImporte")}
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          disabled={!canEdit}
-        />
-      </div>
-
-
-
-      <div>
-        {canEdit && (<button className="boton" onClick={addExpense}>{t("agregar")}</button>)}
-      </div>
-
-
-      <h3>{t("gastos")}</h3>
-
-      <ul>
-        {expenses.map((e) => {
-
-          const isAll = !e.participants || e.participants.length === 0;
-          return (
-            <li
-              key={e.id}
-              className={`people-item expense-item`}
+            <button
+              type="button"
+              className="expense-modal-close"
+              onClick={() => setShowExpenseForm(false)}
             >
-              <span className="expense-icon"
-                onClick={() => showParticipants(e)}>
-                {isAll ? <i className="fa-solid fa-users"></i> : <i className="fa-solid fa-user-group"></i>}</span>
-              <span
-                className="people-name expense-payer"
-                onClick={() => showPersonExpenses(e.payer)}
-              >
+              <i className="fa-solid fa-xmark"></i>
+            </button>
+          </div>
 
-                {e.payer} {t("pagó")} ${e.amount} ({e.desc})
-              </span>
+          <h3>{t("quienPago")}</h3>
+          <div>
+            <select
+              value={payer}
+              onChange={(e) => setPayer(e.target.value)}
+              disabled={!canEdit}
+            >
+              <option value="">-- {t("seleccionarParticipante")} --</option>
+              {people.map((p) => (
+                <option key={p.id} value={p.name}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-              {canEdit && (
-                <button onClick={() => deleteExpense(e.id)}>
-                  <i className="fa-solid fa-trash"></i>
-                </button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+          <div>
+            <h3>{t("descripcionGasto")}</h3>
+            <input
+              type="text"
+              placeholder={t("ingresarDescripcion")}
+              value={desc}
+              onChange={(e) => setDesc(e.target.value)}
+              disabled={!canEdit}
+            />
+          </div>
 
-      <div>
-        {canEdit && (<button
+          <div>
+            <h3>{t("quienesParticipan")}</h3>
+
+            <label>
+              <input
+                className="checkbox"
+                type="radio"
+                name="splitType"
+                value="all"
+                checked={mode === "all"}
+                onChange={(e) => handleSplitTypeChange(e.target.value)}
+                disabled={!canEdit}
+              />
+              {t("todos")}
+            </label>
+
+            <label>
+              <input
+                className="checkbox"
+                type="radio"
+                name="splitType"
+                value="some"
+                checked={mode === "some"}
+                onChange={(e) => handleSplitTypeChange(e.target.value)}
+                disabled={!canEdit}
+              />
+              {t("algunos")}
+            </label>
+          </div>
+
+          {mode === "some" && (
+            <div>
+              <h4>{t("quienesParticipanGasto")}</h4>
+
+              <div className="some">
+                <div>
+                  {participants.map((p, index) => (
+                    <div
+                      key={p.name}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        marginBottom: "6px"
+                      }}
+                    >
+                      <input
+                        className="checkbox"
+                        type="checkbox"
+                        checked={p.selected}
+                        onChange={(e) => {
+                          const updated = [...participants];
+                          updated[index].selected = e.target.checked;
+                          setParticipants(updated);
+                        }}
+                      />
+
+                      <span style={{ width: "120px" }}>
+                        {p.name}
+                      </span>
+
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        value={p.units}
+                        disabled={!p.selected}
+                        style={{ width: "60px", marginLeft: "10px" }}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          const updated = [...participants];
+                          updated[index].units =
+                            value === "" ? "" : Number(value);
+                          setParticipants(updated);
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div>
+            <h3>{t("importeGastado")}</h3>
+            <input
+              type="number"
+              inputMode="numeric"
+              placeholder={t("ingresarImporte")}
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              disabled={!canEdit}
+            />
+          </div>
+
+          <div className="expense-modal-actions">
+            <button
+              className="boton"
+              onClick={addExpense}
+              disabled={!canEdit}
+            >
+              {t("agregar")}
+            </button>
+          </div>
+
+        </div>
+      </div>
+    )}
+
+    {/* LISTADO DE GASTOS */}
+    {/* <h3>{t("gastos")}</h3> */}
+
+    <ul>
+      {expenses.map((e) => {
+        const isAll = !e.participants || e.participants.length === 0;
+
+        return (
+          <li
+            key={e.id}
+            className="people-item expense-item"
+          >
+            <span
+              className="expense-icon"
+              onClick={() => showParticipants(e)}
+            >
+              {isAll
+                ? <i className="fa-solid fa-users"></i>
+                : <i className="fa-solid fa-user-group"></i>}
+            </span>
+
+            <span
+              className="people-name expense-payer"
+              onClick={() => showPersonExpenses(e.payer)}
+            >
+              {e.payer} {t("pagó")} ${e.amount} ({e.desc})
+            </span>
+
+            {canEdit && (
+              <button onClick={() => deleteExpense(e.id)}>
+                <i className="fa-solid fa-trash"></i>
+              </button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+
+    <div>
+      {canEdit && (
+        <button
           className="btn-danger"
           onClick={deleteAll}
           disabled={!expenses?.length}
         >
-          <i className="fa-solid fa-trash"></i> {t("borrarTodosGastos")}</button>)}
-
-      </div>
+          <i className="fa-solid fa-trash"></i> {t("borrarTodosGastos")}
+        </button>
+      )}
     </div>
-  );
+
+  </div>
+);
+
+
+  // return (
+    
+  //   <div className="card" id="section-expense">
+
+  //     <h2 className="titulo">{t("agregarGasto")}</h2>
+
+  //     <h3>{t("quienPago")}</h3>
+  //     <div>
+        
+  //       <select value={payer} onChange={(e) => setPayer(e.target.value)} disabled={!canEdit}>
+  //         <option value="">--    {t("seleccionarParticipante")}    --</option>
+  //         {people.map((p) => (
+  //           <option key={p.id} value={p.name}>
+  //             {p.name}
+  //           </option>
+  //         ))}
+  //       </select>
+  //     </div>
+
+  //     <div>
+  //       <h3>{t("descripcionGasto")}</h3>
+  //       <input
+  //         type="text"
+  //         placeholder={t("ingresarDescripcion")}
+  //         value={desc}
+  //         onChange={(e) => setDesc(e.target.value)}
+  //         disabled={!canEdit}
+  //       />
+  //     </div>
+
+  //     <div>
+  //       <h3>{t("quienesParticipan")}</h3>
+
+  //       <label>
+  //         <input
+  //           className="checkbox"
+  //           type="radio"
+  //           name="splitType"
+  //           value="all"
+  //           checked={mode === "all"}
+  //           onChange={(e) => handleSplitTypeChange(e.target.value)}
+  //           disabled={!canEdit}
+  //         />
+  //         {t("todos")}
+  //       </label>
+
+  //       <label>
+  //         <input
+  //           className="checkbox"
+  //           type="radio"
+  //           name="splitType"
+  //           value="some"
+  //           checked={mode === "some"}
+  //           onChange={(e) => handleSplitTypeChange(e.target.value)}
+  //           disabled={!canEdit}
+  //         />
+  //         {t("algunos")}
+  //       </label>
+  //     </div>
+
+  //     {mode === "some" && (
+  //       <div>
+  //         <h4>{t("quienesParticipanGasto")}</h4>
+  //         <div className="some">
+  //           <div>
+  //             {participants.map((p, index) => (
+  //               <div
+  //                 key={p.name}
+  //                 style={{
+  //                   display: "flex",
+  //                   alignItems: "center",
+  //                   gap: "10px",
+  //                   marginBottom: "6px"
+  //                 }}
+  //               >
+
+  //                 <input
+  //                   className="checkbox"
+  //                   type="checkbox"
+  //                   checked={p.selected}
+  //                   onChange={(e) => {
+  //                     const updated = [...participants];
+  //                     updated[index].selected = e.target.checked;
+  //                     setParticipants(updated);
+  //                   }}
+  //                 />
+
+  //                 <span style={{ width: "120px" }}>
+  //                   {p.name}
+  //                 </span>
+
+  //                 <input
+  //                   type="number"
+  //                   inputMode="numeric"
+  //                   min={1}
+  //                   value={p.units}
+  //                   disabled={!p.selected}
+  //                   style={{ width: "60px", marginLeft: "10px" }}
+  //                   onChange={(e) => {
+  //                     const value = e.target.value;
+
+  //                     const updated = [...participants];
+
+  //                     updated[index].units = value === "" ? "" : Number(value);
+
+  //                     setParticipants(updated);
+  //                   }}
+  //                 />
+
+  //               </div>
+  //             ))}
+  //           </div>
+  //         </div>
+  //       </div>)}
+
+  //     <div>
+  //       <h3>{t("importeGastado")}</h3>
+  //       <input
+  //         type="number"
+  //         inputMode="numeric"
+  //         placeholder={t("ingresarImporte")}
+  //         value={amount}
+  //         onChange={(e) => setAmount(e.target.value)}
+  //         disabled={!canEdit}
+  //       />
+  //     </div>
+
+
+
+  //     <div>
+  //       {canEdit && (<button className="boton" onClick={addExpense}>{t("agregar")}</button>)}
+  //     </div>
+
+
+  //     <h3>{t("gastos")}</h3>
+
+  //     <ul>
+  //       {expenses.map((e) => {
+
+  //         const isAll = !e.participants || e.participants.length === 0;
+  //         return (
+  //           <li
+  //             key={e.id}
+  //             className={`people-item expense-item`}
+  //           >
+  //             <span className="expense-icon"
+  //               onClick={() => showParticipants(e)}>
+  //               {isAll ? <i className="fa-solid fa-users"></i> : <i className="fa-solid fa-user-group"></i>}</span>
+  //             <span
+  //               className="people-name expense-payer"
+  //               onClick={() => showPersonExpenses(e.payer)}
+  //             >
+
+  //               {e.payer} {t("pagó")} ${e.amount} ({e.desc})
+  //             </span>
+
+  //             {canEdit && (
+  //               <button onClick={() => deleteExpense(e.id)}>
+  //                 <i className="fa-solid fa-trash"></i>
+  //               </button>
+  //             )}
+  //           </li>
+  //         );
+  //       })}
+  //     </ul>
+
+  //     <div>
+  //       {canEdit && (<button
+  //         className="btn-danger"
+  //         onClick={deleteAll}
+  //         disabled={!expenses?.length}
+  //       >
+  //         <i className="fa-solid fa-trash"></i> {t("borrarTodosGastos")}</button>)}
+
+  //     </div>
+  //   </div>
+  // );
 }
 
 

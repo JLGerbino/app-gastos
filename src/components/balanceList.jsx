@@ -364,7 +364,7 @@ export default function BalanceList({
           </li>
         ))}
       </ul>
-      <div className="titulo">
+      <div >
         <h3 className="balance">{t("deudas")}</h3>
       </div>
       {deudas.length === 0 ? (
